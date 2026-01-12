@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synate Roben | Computer Science Student</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>ROBEN SYNATE</span>
+                </div>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Animated Tech Background -->
+    <div class="tech-background">
+        <div class="tech-lines"></div>
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="grid-pattern"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section home-section">
+            <div class="container">
+                <div class="home-content">
+                    <div class="profile-image-container">
+                        <div class="profile-image">
+                            <img src="images/260878.jpg" alt="Profile Picture" id="profileImg">
+                            <div class="profile-ring"></div>
+                        </div>
+                    </div>
+                    <div class="intro-text">
+                        <h1 class="greeting">Hello, I'm</h1>
+                        <h1 class="intro-title"><span class="highlight">Synate</span></h1>
+                        <h2 class="intro-subtitle">Computer Science Student at National University of Science and Technology</h2>
+                        <p class="intro-description">
+                             Aspiring software engineer and computer science student with a passion for building innovative solutions. Focused on frontend development, algorithms, and software architecture. Active member of the NUST Computing Society and hackathon enthusiast.
+                        </p>
+                        <div class="intro-buttons">
+                            <a href="#contact" class="btn btn-primary">
+                                <i class="fas fa-envelope"></i>
+                                <span>Get In Touch</span>
+                            </a>
+                            <a href="#projects" class="btn btn-secondary">
+                                <i class="fas fa-briefcase"></i>
+                                <span>View Projects</span>
+                            </a>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://linkedin.com/in/synate-roben-480810327" aria-label="LinkedIn" class="social-link">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://github.com/synate040" aria-label="GitHub" class="social-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://twitter.com/RobenSynat22204" aria-label="Twitter" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="mailto:synateroben040@gmail.com" aria-label="Email" class="social-link">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>
+                            As a dedicated computer science student, I combine strong problem-solving abilities with technical expertise to develop efficient software solutions. My academic journey has equipped me with a solid foundation in data structures, algorithms, and software development principles. I'm particularly interested in frontend development and cloud computing, with hands-on experience in building web applications and implementing software design patterns.Beyond coursework, I actively participate in coding competitions and contribute to open-source projects to expand my practical skills. I'm committed to writing clean, maintainable code and staying current with emerging technologies and industry best practices.
+                        </p>
+                        
+                        <div class="about-cv-btn">
+                            <a href="#" class="btn btn-primary" id="downloadCV">
+                                <i class="fas fa-download"></i>
+                                <span>Download My CV</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Education</h3>
+                            <p>Computer Science</p>
+                            <p class="stat-detail">NUST</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h3>Projects</h3>
+                            <p class="stat-number">10+</p>
+                            <p class="stat-detail">Completed</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <h3>Certifications</h3>
+                            <p class="stat-number">5+</p>
+                            <p class="stat-detail">Earned</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3>Experience</h3>
+                            <p class="stat-number">2+</p>
+                            <p class="stat-detail">Years</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section education-section">
+            <div class="container">
+                <h2 class="section-title">Education</h2>
+                <div class="education-timeline">
+                    <div class="education-item">
+                        <div class="education-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="education-content">
+                            <div class="education-header">
+                                <div>
+                                    <h3>Bachelor of Science Hounours Degree in Computer Science</h3>
+                                    <h4>National University of Science and Technology (NUST)</h4>
+                                </div>
+                                <div class="education-period">
+                                    <span class="year-badge">2024 - 2028</span>
+                                </div>
+                            </div>
+                            <div class="education-details">
+                                <p class="education-description">
+                                    Pursuing a comprehensive Computer Science degree with focus on software engineering, 
+                                    algorithms, data structures, web development, and database management systems.
+                                </p>
+                                <div class="education-highlights">
+                                    <div class="highlight-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Software Engineering</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Data Structures & Algorithms</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Web Development</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Database Systems</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- You can add more education items here -->
+                    <!-- Example: Copy the structure below to add more degrees -->
+                
+                    <!-- High School Education (Combined A-Level & O-Level) -->
+                    <div class="education-item">
+                        <div class="education-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="education-content">
+                            <div class="education-header">
+                                <div>
+                                    <h3>High School Education</h3>
+                                    <h4>Pfupajena High School</h4>
+                                    <h4>Chegutu High School</h4>
+                                </div>
+                                <div class="education-period">
+                                    <span class="year-badge">2018 - 2023</span>
+                                </div>
+                            </div>
+                            <div class="education-details">
+                                <p class="education-description">
+                                    Completed both Ordinary and Advanced Level education with excellence in Sciences, Mathematics, and Computer Studies.
+                                </p>
+                                
+                                <!-- High School Levels Dropdown -->
+                                <div class="high-school-accordion">
+                                    <!-- A-Level -->
+                                    <div class="level-item">
+                                        <button class="level-header">
+                                            <div class="level-title">
+                                                <i class="fas fa-graduation-cap"></i>
+                                                <span>Advanced Level (A-Level)</span>
+                                                <span class="level-year">2022 - 2023</span>
+                                            </div>
+                                            <i class="fas fa-chevron-down level-icon"></i>
+                                        </button>
+                                        <div class="level-content">
+                                            <p class="level-description">
+                                                Obtained 15 points in Physics, Mathematics, Geography and Statistics.
+                                            </p>
+                                            <div class="education-highlights">
+                                                <div class="highlight-item">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>Mathematics</span>
+                                                </div>
+                                                <div class="highlight-item">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>Physics</span>
+                                                </div>
+                                                <div class="highlight-item">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>Geography</span>
+                                                </div>
+                                                <div class="highlight-item">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>Statistics</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- O-Level -->
+                                    <div class="level-item">
+                                        <button class="level-header">
+                                            <div class="level-title">
+                                                <i class="fas fa-book"></i>
+                                                <span>Ordinary Level (O-Level)</span>
+                                                <span class="level-year">2018 - 2021</span>
+                                            </div>
+                                            <i class="fas fa-chevron-down level-icon"></i>
+                                        </button>
+                                        <div class="level-content">
+                                            <p class="level-description">
+                                                Attained 9 subjects including Mathematics, English, and Science.
+                                            </p>
+                                            <div class="education-highlights">
+                                                <div class="highlight-item">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>Mathematics</span>
+                                                </div>
+                                                <div class="highlight-item">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>English Language</span>
+                                                </div>
+                                                <div class="highlight-item">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>Science</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-accordion">
+                    <div class="skill-category accordion-item">
+                        <button class="accordion-header">
+                            <div class="header-content">
+                                <i class="fas fa-code"></i>
+                                <span>Programming Languages</span>
+                            </div>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="skill-bars">
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>Python</span>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>JavaScript</span>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>Java</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>C++</span>
+                                    <span class="skill-percentage">75%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="75"></div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category accordion-item">
+                        <button class="accordion-header">
+                            <div class="header-content">
+                                <i class="fas fa-laptop-code"></i>
+                                <span>Web Development</span>
+                            </div>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="skill-bars">
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>HTML/CSS</span>
+                                    <span class="skill-percentage">95%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="95"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>React.js</span>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>Node.js</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>PHP</span>
+                                    <span class="skill-percentage">70%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="70"></div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category accordion-item">
+                        <button class="accordion-header">
+                            <div class="header-content">
+                                <i class="fas fa-database"></i>
+                                <span>Database & Tools</span>
+                            </div>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="skill-bars">
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>MySQL/PostgreSQL</span>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>MongoDB</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>Git/GitHub</span>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info">
+                                    <span>Docker</span>
+                                    <span class="skill-percentage">70%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-progress="70"></div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="section certifications-section">
+            <div class="container">
+                <h2 class="section-title">Certifications</h2>
+                <div class="certifications-grid">
+                    <div class="cert-card">
+                        <div class="cert-badge">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h3>Certified Data Scientist</h3>
+                            <p class="cert-issuer"><i class="fas fa-building"></i> Oracle</p>
+                            <p class="cert-date"><i class="fas fa-calendar"></i> 2025</p>
+                            <p class="cert-description">
+                                Comprehensive training in data science, machine learning, visualization and AI.
+                            </p>
+                            <div class="cert-actions">
+                                <button class="btn-cert view-cert" 
+                                        data-cert-file="certificates/eCertificate.pdf"
+                                        data-cert-name="Data_Science_Certificate">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="btn-cert download-cert" 
+                                        data-cert-file="certificates/eCertificate.pdf"
+                                        data-cert-name="Data_Science_Certificate.pdf">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-badge">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h3>Python in Data Science</h3>
+                            <p class="cert-issuer"><i class="fas fa-building"></i> IBM</p>
+                            <p class="cert-date"><i class="fas fa-calendar"></i> 2026</p>
+                            <p class="cert-description">
+                                Python programming including data structures and algorithms .
+                            </p>
+                            <div class="cert-actions">
+                                <button class="btn-cert view-cert" 
+                                        data-cert-file="certificates/IBMDesign20260108-32-mrpcpa.pdf"
+                                        data-cert-name="Python Programming Certificate">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="btn-cert download-cert" 
+                                        data-cert-file="certificates/IBMDesign20260108-32-mrpcpa.pdf"
+                                        data-cert-name="Python_Programming_Certificate.pdf">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-badge">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h3>Data Analysis</h3>
+                            <p class="cert-issuer"><i class="fas fa-building"></i> IBM</p>
+                            <p class="cert-date"><i class="fas fa-calendar"></i> 2026</p>
+                            <p class="cert-description">
+                                Data analysis techniques and tools for extracting insights from data.
+                            </p>
+                            <div class="cert-actions">
+                                <button class="btn-cert view-cert" 
+                                        data-cert-file="certificates/IBMDesign20260108-32-r23hpd.pdf"
+                                        data-cert-name="Data_Analysis_Certificate">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="btn-cert download-cert" 
+                                        data-cert-file="certificates/IBMDesign20260108-32-r23hpd.pdf"
+                                        data-cert-name="Data_Analysis_Certificate.pdf">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-badge">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h3>Cloud Computing Basics</h3>
+                            <p class="cert-issuer"><i class="fas fa-building"></i> AWS Academy</p>
+                            <p class="cert-date"><i class="fas fa-calendar"></i> 2024</p>
+                            <p class="cert-description">
+                                Introduction to cloud services, deployment, and infrastructure management.
+                            </p>
+                            <div class="cert-actions">
+                                <button class="btn-cert view-cert" 
+                                        data-cert-file="certificates/cloud-computing-cert.pdf"
+                                        data-cert-name="Cloud Computing Certificate">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="btn-cert download-cert" 
+                                        data-cert-file="certificates/cloud-computing-cert.pdf"
+                                        data-cert-name="Cloud_Computing_Certificate.pdf">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificate Modal -->
+        <div class="modal" id="certModal">
+            <div class="modal-content cert-modal-content">
+                <button class="modal-close" id="closeCertModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-header">
+                    <h3 id="certModalTitle">Certificate Preview</h3>
+                </div>
+                <div class="modal-body">
+                    <iframe id="certViewer" style="display:none;"></iframe>
+                    <img src="" alt="Certificate" id="certImage" style="display:none;">
+                    <div id="certLoadError" style="display:none;" class="cert-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Unable to load certificate. Please try downloading instead.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="images/0000000.jpg" alt="Project 1">
+                            <div class="project-overlay">
+                                <h4>Hutano</h4>
+                                <p>AI powered platform</p>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Hutano</h3>
+                            <p>Hutano is a predictive analytics and optimization system designed for Hospital resource forecasting in Zimbabwe. The system aims to improve health care delivery and operational efficiency through data driven decision making.</p>
+                            <div class="project-tags">
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">Django</span>
+                                <span class="tag">SQlite</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#" class="btn-project btn-live" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>View Live</span>
+                                </a>
+                                <a href="https://github.com/synate040/Hutano" class="btn-project btn-code" target="_blank">
+                                    <i class="fab fa-github"></i>
+                                    <span>Source Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="images/0.jpg" alt="Project 2">
+                            <div class="project-overlay">
+                                <h4>AI Powered Garage System</h4>
+                                <p>Modern tool</p>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3>AI Powered Garage System</h3>
+                            <p>A modern garage management system enhanced with artificial intelligence capabilities for efficient vehicle fleet management, maintenance scheduling, and driver allocation.</p>
+                            <div class="project-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Django</span>
+                                <span class="tag">SQlite</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#" class="btn-project btn-live" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>View Live</span>
+                                </a>
+                                <a href="https://github.com/synate040/AI--Powered-Garage-System.git" class="btn-project btn-code" target="_blank">
+                                    <i class="fab fa-github"></i>
+                                    <span>Source Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/400x300" alt="Project 3">
+                            <div class="project-overlay">
+                                <h4>Weather Dashboard</h4>
+                                <p>Coming soon</p>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Weather Dashboard</h3>
+                            <p>Interactive weather application with location-based forecasts and detailed weather analytics.</p>
+                            <div class="project-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">API</span>
+                                <span class="tag">Chart.js</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#" class="btn-project btn-live" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>View Live</span>
+                                </a>
+                                <a href="#" class="btn-project btn-code" target="_blank">
+                                    <i class="fab fa-github"></i>
+                                    <span>Source Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies & Interests Section -->
+        <section id="hobbies" class="section hobbies-section">
+            <div class="container">
+                <h2 class="section-title">Hobbies & Interests</h2>
+                <div class="hobbies-grid">
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Coding</h3>
+                        <p>Building side projects and contributing to open-source software</p>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <h3>Reading</h3>
+                        <p>Tech blogs, programming books, and staying updated with industry trends</p>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>Gaming</h3>
+                        <p>Strategy and puzzle games that challenge problem-solving skills</p>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3>Photography</h3>
+                        <p>Capturing moments and exploring creative perspectives</p>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-hiking"></i>
+                        </div>
+                        <h3>Outdoor Activities</h3>
+                        <p>Hiking, cycling, and exploring nature for a balanced lifestyle</p>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community Events</h3>
+                        <p>Attending meetups, hackathons, and tech conferences</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Let's Connect</h3>
+                        <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>synateroben040@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+263776221857 | +263713207172</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Location</h4>
+                                    <p>Bulawayo, Zimbabwe</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" name="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Footer Brand/Name -->
+                <div class="footer-brand">
+                    <h3>ROBEN SYNATE</h3>
+                    <p class="footer-tagline">Computer Science Student</p>
+                    <p class="footer-description">
+                        Building innovative solutions through code and creativity.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://linkedin.com/in/synate-roben-480810327" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/synate040" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://twitter.com/RobenSynat22204" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/its_ur_boi_vanpessih" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-user"></i> About Me</a></li>
+                        <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                        <li><a href="#skills"><i class="fas fa-code"></i> Skills</a></li>
+                        <li><a href="#projects"><i class="fas fa-briefcase"></i> Projects</a></li>
+                        <li><a href="#certifications"><i class="fas fa-certificate"></i> Certifications</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <span>Email</span>
+                                <a href="mailto:synateroben040@gmail.com">synateroben040@gmail.com</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <span>Direct Call</span>
+                                <a href="tel:+263776221857">+263776221857</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <span>WhatsApp</span>
+                                <a href="https://wa.me/263776221857" target="_blank">+263776221857</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span>Location</span>
+                                <p>Bulawayo, Zimbabwe</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; Synate040 - Computer Science Student. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
