@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional image gallery with advanced filtering, search, and management features">
+    <meta name="author" content="Your Name">
+    <title>Professional Image Gallery | Modern Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <h1>Image Gallery Pro</h1>
+            </div>
+            <div class="header-actions">
+                <button class="upload-btn" id="upload-btn" aria-label="Upload images">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Upload</span>
+                </button>
+                <button class="favorites-btn" id="favorites-btn" aria-label="View favorites">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="favorites-count">0</span>
+                </button>
+                <button class="settings-btn" id="settings-btn" aria-label="Open settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m4.22-13.22l4.24 4.24M1.54 1.54l4.24 4.24M20.46 20.46l-4.24-4.24M1.54 20.46l4.24-4.24"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="search-filter-section">
+            <div class="search-container">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="search-input" class="search-input" placeholder="Search images..." aria-label="Search images">
+                <button class="clear-search" id="clear-search" aria-label="Clear search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="sort-container">
+                <label for="folder-select" class="sort-label">Folder:</label>
+                <select id="folder-select" class="sort-select" aria-label="Select folder">
+                    <option value="all">All Folders</option>
+                    <option value="folder1">Gallery 2024</option>
+                    <option value="folder2">Gallery 2025</option>
+                    <option value="folder3">Gallery 2026</option>
+                </select>
+            </div>
+            
+            <div class="sort-container">
+                <label for="sort-select" class="sort-label">Sort by:</label>
+                <select id="sort-select" class="sort-select" aria-label="Sort images">
+                    <option value="date-desc">Newest First</option>
+                    <option value="date-asc">Oldest First</option>
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                </select>
+            </div>
+        </div>
+
+        <nav class="filter-nav" role="navigation" aria-label="Image categories">
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+            <button class="filter-btn" data-filter="nature">
+                Nature
+            </button>
+            <button class="filter-btn" data-filter="city">
+                City
+            </button>
+            <button class="filter-btn" data-filter="people">
+                People
+            </button>
+            <button class="filter-btn" data-filter="animals">
+                Animals
+            </button>
+            <button class="filter-btn" data-filter="video">
+                Videos
+            </button>
+        </nav>
+
+        <div class="results-info">
+            <span id="results-count">Showing <strong>29</strong> items</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="gallery-container">
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Nature Images -->
+                <div class="gallery-item" data-category="nature" data-name="Mountain Vista" data-date="2026-01-10">
+                    <img src="https://picsum.photos/400/300?random=101" alt="Mountain Vista" loading="eager" width="400" height="300">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Mountain Vista</h3>
+                        <p>Breathtaking mountain landscape</p>
+                        <span class="category-badge">Nature</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="nature" data-name="Sunset Serenity" data-date="2026-01-09">
+                    <img src="https://picsum.photos/seed/nature2/400/300" alt="Sunset Serenity" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Sunset Serenity</h3>
+                        <p>Golden hour beauty</p>
+                        <span class="category-badge">Nature</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="nature" data-name="Forest Path" data-date="2026-01-08">
+                    <img src="https://picsum.photos/seed/nature3/400/300" alt="Forest Path" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Forest Path</h3>
+                        <p>Mystical woodland trail</p>
+                        <span class="category-badge">Nature</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="nature" data-name="Waterfall Wonder" data-date="2026-01-11">
+                    <img src="https://picsum.photos/seed/waterfall45/400/300" alt="Waterfall Wonder" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Waterfall Wonder</h3>
+                        <p>Cascading natural beauty</p>
+                        <span class="category-badge">Nature</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="nature" data-name="Desert Dunes" data-date="2026-01-12">
+                    <img src="https://picsum.photos/seed/desert56/400/300" alt="Desert Dunes" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Desert Dunes</h3>
+                        <p>Endless golden sands</p>
+                        <span class="category-badge">Nature</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="nature" data-name="Aurora Borealis" data-date="2026-01-13">
+                    <img src="https://picsum.photos/seed/aurora67/400/300" alt="Aurora Borealis" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Aurora Borealis</h3>
+                        <p>Northern lights spectacle</p>
+                        <span class="category-badge">Nature</span>
+                    </div>
+                </div>
+
+                <!-- City Images -->
+                <div class="gallery-item" data-category="city" data-name="Urban Skyline" data-date="2026-01-07">
+                    <img src="https://picsum.photos/seed/city1/400/300" alt="Urban Skyline" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Urban Skyline</h3>
+                        <p>Modern architecture at dusk</p>
+                        <span class="category-badge">City</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="city" data-name="Neon Nights" data-date="2026-01-06">
+                    <img src="https://picsum.photos/seed/city2/400/300" alt="Neon Nights" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Neon Nights</h3>
+                        <p>Vibrant city lights</p>
+                        <span class="category-badge">City</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="city" data-name="Street Stories" data-date="2026-01-05">
+                    <img src="https://picsum.photos/seed/city3/400/300" alt="Street Stories" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Street Stories</h3>
+                        <p>Urban life perspective</p>
+                        <span class="category-badge">City</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="city" data-name="Metropolitan Hub" data-date="2026-01-14">
+                    <img src="https://picsum.photos/seed/metro78/400/300" alt="Metropolitan Hub" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Metropolitan Hub</h3>
+                        <p>Busy downtown district</p>
+                        <span class="category-badge">City</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="city" data-name="Bridge Crossing" data-date="2026-01-15">
+                    <img src="https://picsum.photos/seed/bridge89/400/300" alt="Bridge Crossing" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Bridge Crossing</h3>
+                        <p>Architectural masterpiece</p>
+                        <span class="category-badge">City</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="city" data-name="City Reflections" data-date="2026-01-16">
+                    <img src="https://picsum.photos/seed/reflect90/400/300" alt="City Reflections" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>City Reflections</h3>
+                        <p>Glass and steel beauty</p>
+                        <span class="category-badge">City</span>
+                    </div>
+                </div>
+
+                <!-- People Images -->
+                <div class="gallery-item" data-category="people" data-name="Portrait Elegance" data-date="2026-01-04">
+                    <img src="https://picsum.photos/seed/people1/400/300" alt="Portrait Elegance" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Portrait Elegance</h3>
+                        <p>Professional portrait</p>
+                        <span class="category-badge">People</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="people" data-name="Group Harmony" data-date="2026-01-03">
+                    <img src="https://picsum.photos/seed/people2/400/300" alt="Group Harmony" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Group Harmony</h3>
+                        <p>Together in joy</p>
+                        <span class="category-badge">People</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="people" data-name="Candid Moments" data-date="2026-01-02">
+                    <img src="https://picsum.photos/seed/people3/400/300" alt="Candid Moments" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Candid Moments</h3>
+                        <p>Authentic expressions</p>
+                        <span class="category-badge">People</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="people" data-name="Street Portrait" data-date="2026-01-17">
+                    <img src="https://picsum.photos/seed/street12/400/300" alt="Street Portrait" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Street Portrait</h3>
+                        <p>Urban character study</p>
+                        <span class="category-badge">People</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="people" data-name="Family Bonds" data-date="2026-01-18">
+                    <img src="https://picsum.photos/seed/family23/400/300" alt="Family Bonds" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Family Bonds</h3>
+                        <p>Generational love</p>
+                        <span class="category-badge">People</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="people" data-name="Work Life" data-date="2026-01-19">
+                    <img src="https://picsum.photos/seed/work34/400/300" alt="Work Life" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Work Life</h3>
+                        <p>Professional moments</p>
+                        <span class="category-badge">People</span>
+                    </div>
+                </div>
+
+                <!-- Animal Images -->
+                <div class="gallery-item" data-category="animals" data-name="Wild Majesty" data-date="2026-01-01">
+                    <img src="https://picsum.photos/seed/animal1/400/300" alt="Wild Majesty" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Wild Majesty</h3>
+                        <p>Nature's magnificent creatures</p>
+                        <span class="category-badge">Animals</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="animals" data-name="Pet Companion" data-date="2025-12-31">
+                    <img src="https://picsum.photos/seed/animal2/400/300" alt="Pet Companion" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Pet Companion</h3>
+                        <p>Loyal friend portrait</p>
+                        <span class="category-badge">Animals</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="animals" data-name="Avian Grace" data-date="2025-12-30">
+                    <img src="https://picsum.photos/seed/animal3/400/300" alt="Avian Grace" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Avian Grace</h3>
+                        <p>Birds in flight</p>
+                        <span class="category-badge">Animals</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="animals" data-name="Ocean Life" data-date="2025-12-29">
+                    <img src="https://picsum.photos/seed/marine45/400/300" alt="Ocean Life" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Ocean Life</h3>
+                        <p>Marine wildlife beauty</p>
+                        <span class="category-badge">Animals</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="animals" data-name="Safari Scene" data-date="2025-12-28">
+                    <img src="https://picsum.photos/seed/safari56/400/300" alt="Safari Scene" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Safari Scene</h3>
+                        <p>African wilderness</p>
+                        <span class="category-badge">Animals</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="animals" data-name="Butterfly Beauty" data-date="2025-12-27">
+                    <img src="https://picsum.photos/seed/butterfly67/400/300" alt="Butterfly Beauty" loading="eager">
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Butterfly Beauty</h3>
+                        <p>Delicate wings in nature</p>
+                        <span class="category-badge">Animals</span>
+                    </div>
+                </div>
+
+                <!-- Video Items -->
+                <div class="gallery-item" data-category="video" data-name="Nature Documentary" data-date="2025-12-29">
+                    <img src="https://picsum.photos/seed/forest99/400/300" alt="Nature Documentary" loading="eager">
+                    <div class="video-badge">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.6)"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="white"></polygon>
+                        </svg>
+                    </div>
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Nature Documentary</h3>
+                        <p>Wildlife in motion</p>
+                        <span class="category-badge">Video</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="video" data-name="City Timelapse" data-date="2025-12-28">
+                    <img src="https://picsum.photos/seed/urban88/400/300" alt="City Timelapse" loading="eager">
+                    <div class="video-badge">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.6)"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="white"></polygon>
+                        </svg>
+                    </div>
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>City Timelapse</h3>
+                        <p>Urban life in motion</p>
+                        <span class="category-badge">Video</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="video" data-name="Ocean Waves" data-date="2025-12-27">
+                    <img src="https://picsum.photos/seed/ocean77/400/300" alt="Ocean Waves" loading="eager">
+                    <div class="video-badge">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.6)"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="white"></polygon>
+                        </svg>
+                    </div>
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Ocean Waves</h3>
+                        <p>Relaxing water scenes</p>
+                        <span class="category-badge">Video</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="video" data-name="Mountain Adventure" data-date="2025-12-26">
+                    <img src="https://picsum.photos/seed/mountain91/400/300" alt="Mountain Adventure" loading="eager">
+                    <div class="video-badge">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.6)"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="white"></polygon>
+                        </svg>
+                    </div>
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Mountain Adventure</h3>
+                        <p>Peak exploration footage</p>
+                        <span class="category-badge">Video</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="video" data-name="Street Performance" data-date="2025-12-25">
+                    <img src="https://picsum.photos/seed/performance82/400/300" alt="Street Performance" loading="eager">
+                    <div class="video-badge">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.6)"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="white"></polygon>
+                        </svg>
+                    </div>
+                    <button class="favorite-icon" aria-label="Add to favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="overlay">
+                        <h3>Street Performance</h3>
+                        <p>Urban artistry captured</p>
+                        <span class="category-badge">Video</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <h2>No images found</h2>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <div class="lightbox-content">
+            <button class="close-lightbox" aria-label="Close lightbox">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="lightbox-image-container">
+                <img id="lightbox-image" src="" alt="" class="lightbox-image">
+                <div class="image-loader">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div class="lightbox-info">
+                <div class="info-header">
+                    <h2 id="lightbox-title"></h2>
+                    <button class="lightbox-favorite-btn" id="lightbox-favorite-btn" aria-label="Toggle favorite">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <p id="lightbox-description"></p>
+                <div class="image-meta" id="image-meta">
+                    <div class="meta-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 7h-9M14 17H5M16 12H5"></path>
+                        </svg>
+                        <span><strong>Category:</strong> <span id="image-category"></span></span>
+                    </div>
+                    <div class="meta-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                        </svg>
+                        <span><strong>Size:</strong> <span id="image-dimensions"></span></span>
+                    </div>
+                    <div class="meta-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span><strong>Added:</strong> <span id="image-date"></span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lightbox-controls">
+                <button class="control-btn" id="zoom-btn" title="Zoom In/Out" aria-label="Zoom">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35M11 8v6M8 11h6"></path>
+                    </svg>
+                </button>
+                <button class="control-btn" id="info-btn" title="Toggle Info" aria-label="Info">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </button>
+                <button class="control-btn" id="download-btn" title="Download" aria-label="Download">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </button>
+                <button class="control-btn" id="share-btn" title="Share" aria-label="Share">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                </button>
+                <button class="control-btn delete-btn" id="delete-btn" title="Delete" aria-label="Delete">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <button class="nav-btn prev-btn" id="prev-btn" aria-label="Previous image">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <button class="nav-btn next-btn" id="next-btn" aria-label="Next image">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settings-panel" class="settings-panel" role="complementary" aria-label="Settings">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m4.22-13.22l4.24 4.24M1.54 1.54l4.24 4.24M20.46 20.46l-4.24-4.24M1.54 20.46l4.24-4.24"></path>
+                    </svg>
+                    Settings
+                </h2>
+                <button class="close-settings" id="close-settings" aria-label="Close settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="settings-body">
+                <div class="setting-section">
+                    <h3>Display</h3>
+                    <div class="setting-group">
+                        <label for="grid-columns">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            Grid Columns
+                        </label>
+                        <select id="grid-columns">
+                            <option value="2">2 Columns</option>
+                            <option value="3" selected>3 Columns</option>
+                            <option value="4">4 Columns</option>
+                            <option value="5">5 Columns</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="image-size">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                            </svg>
+                            Image Size
+                        </label>
+                        <select id="image-size">
+                            <option value="small">Small (200px)</option>
+                            <option value="medium" selected>Medium (250px)</option>
+                            <option value="large">Large (300px)</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="animation-speed">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Animation Speed
+                        </label>
+                        <select id="animation-speed">
+                            <option value="slow">Slow (0.6s)</option>
+                            <option value="normal" selected>Normal (0.3s)</option>
+                            <option value="fast">Fast (0.15s)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-section">
+                    <h3>Preferences</h3>
+                    <div class="setting-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="show-image-info">
+                            <span class="checkbox-custom"></span>
+                            <span>Show Image Info by Default</span>
+                        </label>
+                    </div>
+                    <div class="setting-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="enable-zoom" checked>
+                            <span class="checkbox-custom"></span>
+                            <span>Enable Zoom Controls</span>
+                        </label>
+                    </div>
+                    <div class="setting-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="auto-play">
+                            <span class="checkbox-custom"></span>
+                            <span>Auto-play Slideshow</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-section">
+                    <h3>Actions</h3>
+                    <button class="action-btn" id="clear-favorites">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        Clear All Favorites
+                    </button>
+                    <button class="action-btn" id="reset-settings">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        Reset to Default
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="upload-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Upload Images
+                </h2>
+                <button class="close-modal" id="close-upload" aria-label="Close upload modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="upload-area">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <h3>Drag & Drop Images Here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="file-input" accept="image/*" multiple hidden>
+                    <button class="browse-btn" id="browse-btn">Browse Files</button>
+                </div>
+                <div class="upload-preview" id="upload-preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Image Gallery Pro. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" aria-label="Privacy Policy">Privacy</a>
+                <a href="#" aria-label="Terms of Service">Terms</a>
+                <a href="#" aria-label="Contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
